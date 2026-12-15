@@ -7,6 +7,7 @@
 const PROJECTS = [
   {
     title: "Soccer Transfer ROI",
+    numeral: "I",
     subtitle: "Return on investment of soccer transfers",
     page: "projects/soccer-transfer-roi.html",
   },
@@ -18,12 +19,12 @@ const PROJECTS = [
   if (!header) return;
 
   const projectLinks = PROJECTS.map(
-    (p) => `<li><a href="${root}${p.page}">${p.title}</a></li>`
+    (p) => `<li><a href="${root}${p.page}"><span class="numeral">${p.numeral}</span>${p.title}</a></li>`
   ).join("");
 
   header.innerHTML = `
     <nav class="ribbon" aria-label="Main">
-      <a class="brand" href="${root}index.html">Giedeman Analytics</a>
+      <a class="brand" href="${root}index.html">Sam Giedeman</a>
       <ul class="nav-links">
         <li><a href="${root}index.html">Home</a></li>
         <li class="dropdown">
@@ -32,6 +33,7 @@ const PROJECTS = [
           </button>
           <ul class="dropdown-menu">${projectLinks}</ul>
         </li>
+        <li><a href="${root}contact.html">Contact</a></li>
       </ul>
     </nav>`;
 
@@ -68,6 +70,7 @@ const PROJECTS = [
   list.innerHTML = PROJECTS.map(
     (p) => `
       <a class="card" href="${root}${p.page}">
+        <span class="card-numeral">Project ${p.numeral}</span>
         <h3>${p.title}</h3>
         <p>${p.subtitle}</p>
       </a>`

@@ -3,7 +3,10 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Giedeman Analytics</title>
+  <title>Sam Giedeman</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Space+Grotesk:wght@400;500;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="assets/css/style.css">
 </head>
 <body data-root="">
@@ -11,17 +14,29 @@
 
   <main>
     <section class="hero">
-      <h1>Hi, I'm Sam Giedeman.</h1>
-      <p>Placeholder intro: a short introduction about who I am, what I do, and what I'm interested in will go here.</p>
+      <span class="eyebrow">Data &middot; Analytics &middot; Placeholder</span>
+      <h1>Sam Giedeman</h1>
+      <p class="tagline">Placeholder tagline: one sentence on what I do and what drives me.</p>
     </section>
 
-    <section>
-      <h2>Projects</h2>
+    <section class="about" aria-labelledby="about-heading">
+      <div class="portrait">Photo<br>(optional)</div>
+      <div>
+        <span class="eyebrow">I &middot; About me</span>
+        <h2 id="about-heading">A little about me</h2>
+        <p class="placeholder-text">A few short paragraphs: background, what I'm working toward, the kinds of problems I like solving, and interests outside of work.</p>
+      </div>
+    </section>
+
+    <section aria-labelledby="projects-heading">
+      <div class="divider">&#9670;</div>
+      <span class="eyebrow">II &middot; Selected work</span>
+      <h2 id="projects-heading">Projects</h2>
       <div id="project-cards" class="cards"></div>
     </section>
   </main>
 
-  <footer>© Giedeman Analytics</footer>
+  <footer>&copy; MMXXVI &middot; Sam Giedeman</footer>
   <script src="assets/js/site.js"></script>
 </body>
 </html>
