@@ -323,7 +323,6 @@ section + section { margin-top: 4.5rem; }
 }
 .writeup > header { text-align: center; margin-bottom: 1rem; }
 .writeup > header h2 { margin: 0.3rem 0 0; }
-.writeup section + section { margin-top: 2rem; }
 .writeup h3 { color: var(--red); font-size: 1.2rem; }
 .placeholder-text { color: var(--muted); font-style: italic; }
 
@@ -385,7 +384,55 @@ footer .meander { margin-bottom: 1.5rem; }
 .toc a:hover { color: var(--red); }
 .toc li::marker { color: var(--red); font-family: var(--font-display); }
 
-.writeup section { scroll-margin-top: 6rem; }
+/* Each write-up section is a drop-down. */
+.doc-section {
+  scroll-margin-top: 6rem;
+  border-bottom: 1px solid var(--line);
+}
+.doc-section:first-of-type { border-top: 1px solid var(--line); }
+.doc-section > summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.9rem 0.25rem;
+  cursor: pointer;
+  list-style: none;
+}
+.doc-section > summary::-webkit-details-marker { display: none; }
+.doc-section > summary h3 { margin: 0; }
+.doc-section > summary::after {
+  content: "+";
+  font-family: var(--font-display);
+  font-size: 1.5rem;
+  line-height: 1;
+  color: var(--bronze);
+  transition: transform 0.2s;
+}
+.doc-section[open] > summary::after { transform: rotate(45deg); }
+.doc-section > summary:hover h3 { color: var(--ink); }
+.doc-section > summary:focus-visible { outline: 2px solid var(--bronze); outline-offset: 2px; }
+.details-body { padding: 0 0.25rem 1.5rem; }
+.details-body > :first-child { margin-top: 0; }
+
+.doc-controls {
+  display: flex;
+  justify-content: flex-end;
+  gap: 0.5rem;
+  margin-bottom: 0.75rem;
+}
+.doc-controls button {
+  font-family: var(--font-display);
+  font-size: 0.75rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  padding: 0.35rem 0.8rem;
+  color: var(--red);
+  background: none;
+  border: 1px solid var(--line);
+  cursor: pointer;
+}
+.doc-controls button:hover { border-color: var(--red); }
 .writeup h4 {
   font-family: var(--font-display);
   font-size: 1rem;

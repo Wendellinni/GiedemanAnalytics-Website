@@ -76,3 +76,24 @@ const PROJECTS = [
       </a>`
   ).join("");
 })();
+
+// Write-up drop-downs: contents links open their section; expand / collapse all buttons.
+(function docSections() {
+  const sections = document.querySelectorAll("details.doc-section");
+  if (!sections.length) return;
+  const openFromHash = () => {
+    const target = location.hash && document.getElementById(location.hash.slice(1));
+    if (target && target.tagName === "DETAILS") {
+      target.open = true;
+      target.scrollIntoView();
+    }
+  };
+  window.addEventListener("hashchange", openFromHash);
+  openFromHash();
+  document.querySelectorAll("[data-expand]").forEach((btn) =>
+    btn.addEventListener("click", () => {
+      const open = btn.dataset.expand === "all";
+      sections.forEach((d) => (d.open = open));
+    })
+  );
+})();
