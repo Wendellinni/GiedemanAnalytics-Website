@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 110" role="img" aria-label="Laurel wreath">
+<path d="M91.0 103.2 L81.4 100.5 L72.4 96.1 L64.5 90.0 L57.9 82.6 L52.9 74.0 L49.5 64.6 L48.1 54.7 L48.5 44.8 L50.8 35.1 L55.0 26.0 L60.8 17.9" fill="none" stroke="#5b6b3a" stroke-width="2.2" stroke-linecap="round"/>
+<ellipse cx="0" cy="0" rx="11.2" ry="4.4" transform="translate(81.4 100.5) rotate(-204.5) translate(9.2 0)" fill="#56683a"/>
+<ellipse cx="0" cy="0" rx="11.2" ry="4.4" transform="translate(81.4 100.5) rotate(-124.5) translate(9.2 0)" fill="#6f8248"/>
+<ellipse cx="0" cy="0" rx="10.9" ry="4.3" transform="translate(72.4 96.1) rotate(-193.5) translate(8.9 0)" fill="#56683a"/>
+<ellipse cx="0" cy="0" rx="10.9" ry="4.3" transform="translate(72.4 96.1) rotate(-113.5) translate(8.9 0)" fill="#6f8248"/>
+<ellipse cx="0" cy="0" rx="10.6" ry="4.1" transform="translate(64.5 90.0) rotate(-182.5) translate(8.6 0)" fill="#56683a"/>
+<ellipse cx="0" cy="0" rx="10.6" ry="4.1" transform="translate(64.5 90.0) rotate(-102.5) translate(8.6 0)" fill="#6f8248"/>
+<ellipse cx="0" cy="0" rx="10.2" ry="4.0" transform="translate(57.9 82.6) rotate(-171.5) translate(8.4 0)" fill="#56683a"/>
+<ellipse cx="0" cy="0" rx="10.2" ry="4.0" transform="translate(57.9 82.6) rotate(-91.5) translate(8.4 0)" fill="#6f8248"/>
+<ellipse cx="0" cy="0" rx="9.9" ry="3.9" transform="translate(52.9 74.0) rotate(-160.5) translate(8.1 0)" fill="#56683a"/>
+<ellipse cx="0" cy="0" rx="9.9" ry="3.9" transform="translate(52.9 74.0) rotate(-80.5) translate(8.1 0)" fill="#6f8248"/>
+<ellipse cx="0" cy="0" rx="9.6" ry="3.7" transform="translate(49.5 64.6) rotate(-149.5) translate(7.8 0)" fill="#56683a"/>
+<ellipse cx="0" cy="0" rx="9.6" ry="3.7" transform="translate(49.5 64.6) rotate(-69.5) translate(7.8 0)" fill="#6f8248"/>
+<ellipse cx="0" cy="0" rx="9.2" ry="3.6" transform="translate(48.1 54.7) rotate(-138.5) translate(7.6 0)" fill="#56683a"/>
+<ellipse cx="0" cy="0" rx="9.2" ry="3.6" transform="translate(48.1 54.7) rotate(-58.5) translate(7.6 0)" fill="#6f8248"/>
+<ellipse cx="0" cy="0" rx="8.9" ry="3.5" transform="translate(48.5 44.8) rotate(-127.5) translate(7.3 0)" fill="#56683a"/>
+<ellipse cx="0" cy="0" rx="8.9" ry="3.5" transform="translate(48.5 44.8) rotate(-47.5) translate(7.3 0)" fill="#6f8248"/>
+<ellipse cx="0" cy="0" rx="8.6" ry="3.4" transform="translate(50.8 35.1) rotate(-116.5) translate(7.0 0)" fill="#56683a"/>
+<ellipse cx="0" cy="0" rx="8.6" ry="3.4" transform="translate(50.8 35.1) rotate(-36.5) translate(7.0 0)" fill="#6f8248"/>
+<ellipse cx="0" cy="0" rx="8.2" ry="3.2" transform="translate(55.0 26.0) rotate(-105.5) translate(6.8 0)" fill="#56683a"/>
+<ellipse cx="0" cy="0" rx="8.2" ry="3.2" transform="translate(55.0 26.0) rotate(-25.5) translate(6.8 0)" fill="#6f8248"/>
+<ellipse cx="0" cy="0" rx="7.9" ry="3.1" transform="translate(60.8 17.9) rotate(-94.5) translate(6.5 0)" fill="#56683a"/>
+<ellipse cx="0" cy="0" rx="7.9" ry="3.1" transform="translate(60.8 17.9) rotate(-14.5) translate(6.5 0)" fill="#6f8248"/>
+<path d="M109.0 103.2 L118.6 100.5 L127.6 96.1 L135.5 90.0 L142.1 82.6 L147.1 74.0 L150.5 64.6 L151.9 54.7 L151.5 44.8 L149.2 35.1 L145.0 26.0 L139.2 17.9" fill="none" stroke="#5b6b3a" stroke-width="2.2" stroke-linecap="round"/>
+<ellipse cx="0" cy="0" rx="11.2" ry="4.4" transform="translate(118.6 100.5) rotate(-55.5) translate(9.2 0)" fill="#56683a"/>
+<ellipse cx="0" cy="0" rx="11.2" ry="4.4" transform="translate(118.6 100.5) rotate(24.5) translate(9.2 0)" fill="#6f8248"/>
+<ellipse cx="0" cy="0" rx="10.9" ry="4.3" transform="translate(127.6 96.1) rotate(-66.5) translate(8.9 0)" fill="#56683a"/>
+<ellipse cx="0" cy="0" rx="10.9" ry="4.3" transform="translate(127.6 96.1) rotate(13.5) translate(8.9 0)" fill="#6f8248"/>
+<ellipse cx="0" cy="0" rx="10.6" ry="4.1" transform="translate(135.5 90.0) rotate(-77.5) translate(8.6 0)" fill="#56683a"/>
+<ellipse cx="0" cy="0" rx="10.6" ry="4.1" transform="translate(135.5 90.0) rotate(2.5) translate(8.6 0)" fill="#6f8248"/>
+<ellipse cx="0" cy="0" rx="10.2" ry="4.0" transform="translate(142.1 82.6) rotate(-88.5) translate(8.4 0)" fill="#56683a"/>
+<ellipse cx="0" cy="0" rx="10.2" ry="4.0" transform="translate(142.1 82.6) rotate(-8.5) translate(8.4 0)" fill="#6f8248"/>
+<ellipse cx="0" cy="0" rx="9.9" ry="3.9" transform="translate(147.1 74.0) rotate(-99.5) translate(8.1 0)" fill="#56683a"/>
+<ellipse cx="0" cy="0" rx="9.9" ry="3.9" transform="translate(147.1 74.0) rotate(-19.5) translate(8.1 0)" fill="#6f8248"/>
+<ellipse cx="0" cy="0" rx="9.6" ry="3.7" transform="translate(150.5 64.6) rotate(-110.5) translate(7.8 0)" fill="#56683a"/>
+<ellipse cx="0" cy="0" rx="9.6" ry="3.7" transform="translate(150.5 64.6) rotate(-30.5) translate(7.8 0)" fill="#6f8248"/>
+<ellipse cx="0" cy="0" rx="9.2" ry="3.6" transform="translate(151.9 54.7) rotate(-121.5) translate(7.6 0)" fill="#56683a"/>
+<ellipse cx="0" cy="0" rx="9.2" ry="3.6" transform="translate(151.9 54.7) rotate(-41.5) translate(7.6 0)" fill="#6f8248"/>
+<ellipse cx="0" cy="0" rx="8.9" ry="3.5" transform="translate(151.5 44.8) rotate(-132.5) translate(7.3 0)" fill="#56683a"/>
+<ellipse cx="0" cy="0" rx="8.9" ry="3.5" transform="translate(151.5 44.8) rotate(-52.5) translate(7.3 0)" fill="#6f8248"/>
+<ellipse cx="0" cy="0" rx="8.6" ry="3.4" transform="translate(149.2 35.1) rotate(-143.5) translate(7.0 0)" fill="#56683a"/>
+<ellipse cx="0" cy="0" rx="8.6" ry="3.4" transform="translate(149.2 35.1) rotate(-63.5) translate(7.0 0)" fill="#6f8248"/>
+<ellipse cx="0" cy="0" rx="8.2" ry="3.2" transform="translate(145.0 26.0) rotate(-154.5) translate(6.8 0)" fill="#56683a"/>
+<ellipse cx="0" cy="0" rx="8.2" ry="3.2" transform="translate(145.0 26.0) rotate(-74.5) translate(6.8 0)" fill="#6f8248"/>
+<ellipse cx="0" cy="0" rx="7.9" ry="3.1" transform="translate(139.2 17.9) rotate(-165.5) translate(6.5 0)" fill="#56683a"/>
+<ellipse cx="0" cy="0" rx="7.9" ry="3.1" transform="translate(139.2 17.9) rotate(-85.5) translate(6.5 0)" fill="#6f8248"/>
+<path d="M90 108 Q100 98 110 108" fill="none" stroke="#9e3b2c" stroke-width="3" stroke-linecap="round"/>
+</svg>

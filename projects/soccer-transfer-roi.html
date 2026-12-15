@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Soccer Transfer ROI | Sam Giedeman</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=EB+Garamond:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/css/style.css">
+</head>
+<body data-root="../">
+  <header id="site-header"></header>
+
+  <main>
+    <div class="project-header">
+      <img class="laurel" src="../assets/img/laurel.svg" alt="">
+      <span class="eyebrow" style="display:block">Project I</span>
+      <h1>Soccer Transfer ROI</h1>
+      <p class="subtitle">Return on investment of soccer transfers</p>
+    </div>
+
+    <!-- Part 1: short summary -->
+    <p class="summary">Which soccer players made the most money for the clubs that signed them, and which lost the most? This project scores every player's time at a club from 0 to 100, blending transfer profit with on-pitch performance. It covers 7.5 million rows of public Transfermarkt data, modeled in PostgreSQL, scored in SQL and explored in an interactive Power BI dashboard.</p>
+
+    <!-- Part 2: the Power BI report ("Publish to web" embed) -->
+    <section aria-label="Interactive dashboard">
+      <div class="report-frame">
+        <iframe title="Soccer Transfer ROI dashboard" src="https://app.powerbi.com/view?r=eyJrIjoiZmY2NjBhYjAtYWFlYy00OGJjLTk1NDItMzNhMWI5YTNiNGI0IiwidCI6Ijc0ZDY4YWJlLWU4YjgtNGZkYS1hNDU5LWE1NGI2ZGE1MDU4NSJ9" allowfullscreen loading="lazy"></iframe>
+      </div>
+      <p class="report-caption">Interactive: use the page tabs and slicers. The full-screen button is in the bottom-right corner of the report.</p>
+    </section>
+
+    <!-- Part 3: the detailed write-up -->
+    <article class="writeup tablet">
+      <header>
+        <span class="eyebrow">Documentation</span>
+        <h2>How this project was built</h2>
+      </header>
+
+      <nav class="toc" aria-label="Contents">
+        <ol>
+          <li><a href="#overview">Overview</a></li>
+          <li><a href="#data">The data</a></li>
+          <li><a href="#preparation">Data preparation</a></li>
+          <li><a href="#database">Database design and loading</a></li>
+          <li><a href="#scoring">Measuring profitability</a></li>
+          <li><a href="#dashboard">The Power BI dashboard</a></li>
+          <li><a href="#limitations">Limitations</a></li>
+          <li><a href="#tools">Tools</a></li>
+        </ol>
+      </nav>
+
+      <div class="doc-controls">
+        <button type="button" data-expand="all">Expand all</button>
+        <button type="button" data-expand="none">Collapse all</button>
+      </div>
+
+      <details class="doc-section" id="overview">
+        <summary><h3>I. Overview</h3></summary>
+        <div class="details-body">
+        <p>This project asks a simple question: which soccer players made the most money for the clubs that signed them, and which lost the most? It combines what a club paid and later received for a player with how that player performed on the pitch.</p>
+        <p>The work moved through five stages:</p>
+        <ol>
+          <li><strong>Collect</strong> a public dataset of players, transfers and matches.</li>
+          <li><strong>Profile</strong> the raw files to understand their structure and quality.</li>
+          <li><strong>Model and load</strong> the data into a PostgreSQL database.</li>
+          <li><strong>Measure</strong> profitability with SQL, producing a 0 to 100 score for each player's time at a club.</li>
+          <li><strong>Visualize</strong> the results in an interactive Power BI dashboard.</li>
+        </ol>
+      </div>
+      </details>
+
+      <details class="doc-section" id="data">
+        <summary><h3>II. The data</h3></summary>
+        <div class="details-body">
+        <p>The source is the <a href="https://www.kaggle.com/datasets/davidcariboo/player-scores">Football Data from Transfermarkt</a> dataset by davidcariboo on Kaggle, published under a CC0 (public domain) license. It has 12 CSV files, about 915 MB and 7.5 million rows, covering player profiles, transfers, market values and match-level detail. All money is in euros. Match data begins in July 2012, and the data is current as of mid-2026 (matches to July 6, 2026; market values to June 12, 2026).</p>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Table</th><th class="num">Rows</th><th>One row is</th></tr></thead>
+            <tbody>
+              <tr><td>game_lineups</td><td class="num">3,179,016</td><td>A player named in a match squad</td></tr>
+              <tr><td>appearances</td><td class="num">1,894,350</td><td>One player's stats in one match</td></tr>
+              <tr><td>game_events</td><td class="num">1,274,469</td><td>A goal, card, substitution or shootout kick</td></tr>
+              <tr><td>player_valuations</td><td class="num">656,301</td><td>A player's market value on a date</td></tr>
+              <tr><td>club_games</td><td class="num">177,916</td><td>One club's side of a match</td></tr>
+              <tr><td>transfers</td><td class="num">175,165</td><td>A player moving between clubs, with the fee</td></tr>
+              <tr><td>games</td><td class="num">88,958</td><td>A match</td></tr>
+              <tr><td>players</td><td class="num">50,149</td><td>A player profile</td></tr>
+              <tr><td>clubs</td><td class="num">796</td><td>A club in the main leagues</td></tr>
+              <tr><td>countries</td><td class="num">124</td><td>A country</td></tr>
+              <tr><td>national_teams</td><td class="num">124</td><td>A national team</td></tr>
+              <tr><td>competitions</td><td class="num">65</td><td>A league or cup</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+      </details>
+
+      <details class="doc-section" id="preparation">
+        <summary><h3>III. Data preparation</h3></summary>
+        <div class="details-body">
+        <p>Every file was profiled in full before any database design: column types, missing values, unique keys, and whether each ID matched the table it points to. The most important discovery was that most club IDs have no matching club record.</p>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Finding</th><th>What it means</th><th>How it was handled</th></tr></thead>
+            <tbody>
+              <tr><td>The clubs table covers only 796 top-league clubs</td><td>63% of transfers come from, and 53% go to, a club outside that list, such as lower-league, youth or foreign clubs</td><td>Club links are left flexible, and the club names stored on each transfer are used instead</td></tr>
+              <tr><td>A blank fee is not the same as a zero fee</td><td>61,526 transfers have an unknown fee, and 96,085 are free transfers, loans or academy moves</td><td>Unknown fees stay empty, and free moves stay at zero</td></tr>
+              <tr><td>Some transfers are dated in the future</td><td>445 rows are planned moves or loan returns, up to 2030</td><td>Excluded from the analysis</td></tr>
+              <tr><td>Some match records name players without a profile</td><td>About 10% of player IDs in match events and lineups</td><td>Kept, with no strict link to players</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p>No duplicate records were found in transfers, market valuations or per-club match results.</p>
+      </div>
+      </details>
+
+      <details class="doc-section" id="database">
+        <summary><h3>IV. Database design and loading</h3></summary>
+        <div class="details-body">
+        <p>The data lives in a PostgreSQL database with one table per source file, each keeping its original column names. All 7.5 million rows loaded with counts matching the source files exactly, in about 90 seconds.</p>
+        <ul>
+          <li><strong>Primary keys</strong> uniquely identify each row. Most tables use their own ID; market valuations use player plus date, and club match results use match plus club. Transfers had no unique ID, so an auto-numbered one was added.</li>
+          <li><strong>Foreign keys</strong> enforce links between tables only where every row matched, such as appearances to matches and transfers to players. Club links were left unenforced, for the reason above.</li>
+          <li><strong>Data types</strong> fit the values: whole numbers for IDs, goals and minutes, exact decimals for transfer fees, and true dates for every date column.</li>
+          <li><strong>Indexes</strong> on player, club, match and date columns keep queries across millions of match rows fast.</li>
+        </ul>
+        <p>The load runs as four repeatable SQL scripts: create the tables, bulk-load the CSVs with <code>\copy</code>, add keys and indexes, and verify row counts. The scripts were first tested against a separate PostgreSQL server before the final load.</p>
+      </div>
+      </details>
+
+      <details class="doc-section" id="scoring">
+        <summary><h3>V. Measuring profitability</h3></summary>
+        <div class="details-body">
+        <p>Each player's time at a club, called a <em>stint</em>, gets a profitability score from 0 to 100. Half of the score is money and half is performance. All of the logic is written as SQL views, so the scores always reflect the underlying data.</p>
+
+        <h4>Building stints</h4>
+        <p>A stint runs from the day a club acquires a player to the day it sells him, or to today if he is still there. If a club loans a player out and he returns, that remains one stint for the owning club. The borrowing club gets no stint, because it never paid to own the player. Future-dated transfers are ignored.</p>
+
+        <h4>What each stint measures</h4>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Measure</th><th>Definition</th></tr></thead>
+            <tbody>
+              <tr><td>Fee paid</td><td>Transfer fee the club paid (0 for free and academy signings)</td></tr>
+              <tr><td>Exit value</td><td>Fee received on sale, or the latest market value if the player is still at the club</td></tr>
+              <tr><td>Net transfer profit</td><td>Exit value minus fee paid</td></tr>
+              <tr><td>Playing time</td><td>Minutes per year for the club</td></tr>
+              <tr><td>Team results</td><td>Points per game (3 for a win, 1 for a draw) in matches he played</td></tr>
+              <tr><td>Team lift</td><td>Change in league finish from the season before he signed, weighted by his share of league minutes</td></tr>
+              <tr><td>Goal contributions</td><td>Goals plus assists per 90 minutes (attackers and midfielders)</td></tr>
+              <tr><td>Clean sheets</td><td>Share of matches with 60+ minutes played and no goals conceded (defenders and goalkeepers)</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h4>The score</h4>
+        <p class="formula">Score = 0.5 &times; Money + 0.5 &times; Performance</p>
+        <p><strong>Money</strong> is the percentile rank of net transfer profit. <strong>Performance</strong> is the average percentile of playing time, team results, team lift, and either goal contributions or clean sheets, depending on position. Every percentile is calculated within the player's position, so defenders are not compared with strikers on scoring.</p>
+        <p>Only stints that began in or after July 2012, when match data starts, and that include at least 900 minutes (about 10 full matches) are scored. Players whose club changed league, or who had no prior-season baseline, get a neutral team-lift value.</p>
+      </div>
+      </details>
+
+      <details class="doc-section" id="dashboard">
+        <summary><h3>VI. The Power BI dashboard</h3></summary>
+        <div class="details-body">
+        <p>The dashboard reads from six SQL views that hold the finished calculations, so Power BI only displays results and does no profit math itself. It connects to PostgreSQL in Import mode and refreshes on demand.</p>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>View</th><th>One row per</th></tr></thead>
+            <tbody>
+              <tr><td>Clubs</td><td>Club, with its league</td></tr>
+              <tr><td>Player stints</td><td>Stint, with fees, profit and ROI</td></tr>
+              <tr><td>Player scores</td><td>Scored stint, with the 0 to 100 score</td></tr>
+              <tr><td>Club summary</td><td>Club, across all seasons</td></tr>
+              <tr><td>Club season summary</td><td>Club per season, for spend and income trends</td></tr>
+              <tr><td>Value history</td><td>Player market value on a date</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p>The report has five pages:</p>
+        <ul>
+          <li><strong>Home:</strong> introduction and navigation.</li>
+          <li><strong>Overview:</strong> headline figures and the distribution of profit by fee band.</li>
+          <li><strong>Clubs:</strong> which clubs gain or lose the most from transfers.</li>
+          <li><strong>Players:</strong> the most and least profitable stints.</li>
+          <li><strong>Player detail:</strong> a drill-through page with one player's market value over time and stint statistics.</li>
+        </ul>
+        <p>Slicers let viewers narrow the results. Players signed with no recorded fee are marked with an asterisk (*), because a zero cost makes them look very profitable.</p>
+      </div>
+      </details>
+
+      <details class="doc-section" id="limitations">
+        <summary><h3>VII. Limitations</h3></summary>
+        <div class="details-body">
+        <p>The score measures transfer value and on-pitch contribution, not a club's full financial return.</p>
+        <ul>
+          <li>Wages are not in the data, so profit means transfer profit only.</li>
+          <li>Exit value for current players is a market estimate, not cash received.</li>
+          <li>Free and academy signings cost nothing, which raises their money score.</li>
+          <li>Match data starts in July 2012, so earlier stints are not scored.</li>
+          <li>Team lift is a rough signal, because league position depends on the whole squad and the manager.</li>
+        </ul>
+      </div>
+      </details>
+
+      <details class="doc-section" id="tools">
+        <summary><h3>VIII. Tools</h3></summary>
+        <div class="details-body">
+        <ul class="tool-list">
+          <li>PostgreSQL 19</li>
+          <li>pgAdmin</li>
+          <li>SQL</li>
+          <li>Power BI Desktop</li>
+          <li>Python</li>
+        </ul>
+        <p>PostgreSQL and pgAdmin for the database, SQL for data modeling and analysis, Power BI Desktop for the dashboard, and Python for the initial data profiling.</p>
+      </div>
+      </details>
+    </article>
+  </main>
+
+  <footer><div class="meander"></div>&copy; MMXXVI &middot; Sam Giedeman</footer>
+  <script src="../assets/js/site.js"></script>
+</body>
+</html>
