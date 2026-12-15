@@ -503,3 +503,69 @@ tbody tr:nth-child(even) { background: rgba(217, 207, 187, 0.18); }
 @media (max-width: 760px) {
   .toc ol { columns: 1; }
 }
+
+/* ---------- Résumé ---------- */
+.resume {
+  max-width: 900px;
+  margin: 4rem auto 0;
+  padding: 3rem clamp(1.25rem, 4vw, 3.5rem);
+  scroll-margin-top: 6rem;
+}
+.resume-header {
+  text-align: center;
+  padding-bottom: 1.5rem;
+  border-bottom: 2px solid var(--bronze);
+}
+.resume-header h2 { font-size: 2.2rem; margin: 0.3rem 0 0.4rem; }
+.resume-meta { margin: 0; color: var(--muted); }
+.resume-block { margin-top: 2.25rem; }
+.resume-block > h3 {
+  font-size: 1.1rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--red);
+  margin: 0 0 1rem;
+  padding-bottom: 0.4rem;
+  border-bottom: 1px solid var(--line);
+}
+.resume-block p { margin: 0; }
+.skills {
+  display: grid;
+  grid-template-columns: 11rem 1fr;
+  gap: 0.6rem 1.25rem;
+  margin: 0;
+}
+.skills dt { font-family: var(--font-display); font-weight: 600; font-size: 0.95rem; }
+.skills dd { margin: 0; }
+.role + .role { margin-top: 1.5rem; }
+.role-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+.role h4, .subhead {
+  font-family: var(--font-display);
+  font-size: 1.05rem;
+  letter-spacing: 0.03em;
+  margin: 0;
+}
+.subhead { margin-top: 1.5rem; }
+.dates {
+  font-family: var(--font-display);
+  font-size: 0.8rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--bronze);
+  white-space: nowrap;
+}
+.org { font-style: italic; color: var(--muted); }
+.resume ul { margin: 0.5rem 0 0; padding-left: 1.25rem; }
+.resume li { margin-bottom: 0.3rem; }
+.resume li::marker { color: var(--red); }
+
+@media (max-width: 760px) {
+  .skills { grid-template-columns: 1fr; gap: 0.2rem; }
+  .skills dd { margin-bottom: 0.8rem; }
+}
