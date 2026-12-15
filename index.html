@@ -6,7 +6,7 @@
   <title>Sam Giedeman</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Space+Grotesk:wght@400;500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=EB+Garamond:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="assets/css/style.css">
 </head>
 <body data-root="">
@@ -14,13 +14,18 @@
 
   <main>
     <section class="hero">
-      <span class="eyebrow">Data &middot; Analytics &middot; Placeholder</span>
-      <h1>Sam Giedeman</h1>
-      <p class="tagline">Placeholder tagline: one sentence on what I do and what drives me.</p>
+      <img class="column" src="assets/img/column.svg" alt="">
+      <div class="hero-text">
+        <img class="laurel" src="assets/img/laurel.svg" alt="">
+        <h1>Sam Giedeman</h1>
+        <span class="eyebrow">Data &middot; Analytics &middot; Placeholder</span>
+        <p class="tagline">Placeholder tagline: one sentence on what I do and what drives me.</p>
+      </div>
+      <img class="column" src="assets/img/column.svg" alt="">
     </section>
 
-    <section class="about" aria-labelledby="about-heading">
-      <div class="portrait">Photo<br>(optional)</div>
+    <section class="about tablet" aria-labelledby="about-heading">
+      <div class="portrait">Photo<br>(maybe the cats)</div>
       <div>
         <span class="eyebrow">I &middot; About me</span>
         <h2 id="about-heading">A little about me</h2>
@@ -29,14 +34,16 @@
     </section>
 
     <section aria-labelledby="projects-heading">
-      <div class="divider">&#9670;</div>
-      <span class="eyebrow">II &middot; Selected work</span>
-      <h2 id="projects-heading">Projects</h2>
+      <div class="divider"><img src="assets/img/laurel.svg" alt=""></div>
+      <div class="section-title">
+        <span class="eyebrow">II &middot; Selected work</span>
+        <h2 id="projects-heading">Projects</h2>
+      </div>
       <div id="project-cards" class="cards"></div>
     </section>
   </main>
 
-  <footer>&copy; MMXXVI &middot; Sam Giedeman</footer>
+  <footer><div class="meander"></div>&copy; MMXXVI &middot; Sam Giedeman</footer>
   <script src="assets/js/site.js"></script>
 </body>
 </html>

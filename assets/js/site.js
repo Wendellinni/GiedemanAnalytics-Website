@@ -24,7 +24,7 @@ const PROJECTS = [
 
   header.innerHTML = `
     <nav class="ribbon" aria-label="Main">
-      <a class="brand" href="${root}index.html">Sam Giedeman</a>
+      <a class="brand" href="${root}index.html"><img src="${root}assets/img/laurel.svg" alt="">Sam Giedeman</a>
       <ul class="nav-links">
         <li><a href="${root}index.html">Home</a></li>
         <li class="dropdown">
@@ -69,7 +69,7 @@ const PROJECTS = [
   const root = document.body.dataset.root || "";
   list.innerHTML = PROJECTS.map(
     (p) => `
-      <a class="card" href="${root}${p.page}">
+      <a class="card tablet" href="${root}${p.page}">
         <span class="card-numeral">Project ${p.numeral}</span>
         <h3>${p.title}</h3>
         <p>${p.subtitle}</p>
